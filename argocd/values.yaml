@@ -1,0 +1,12 @@
+# Имя для будущего доступа через Ingress.
+global:
+  domain: argocd.localtest.me
+
+configs:
+  cm:
+    # Базовый интервал сверки с Git.
+    timeout.reconciliation: 60s
+
+# В этом модуле не настраиваем единый вход.
+dex:
+  enabled: false
