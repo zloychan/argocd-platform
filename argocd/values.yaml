@@ -5,7 +5,7 @@ global:
 configs:
   cm:
     # Базовый интервал сверки с Git.
-    timeout.reconciliation: 300s
+    timeout.reconciliation: 60s
 
 # В этом модуле не настраиваем единый вход.
 dex:
