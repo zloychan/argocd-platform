@@ -6,6 +6,7 @@ configs:
   cm:
     # Базовый интервал сверки с Git.
     timeout.reconciliation: 60s
+    ui.bannercontent: "Course cluster: every change goes through Git"
 
 # В этом модуле не настраиваем единый вход.
 dex:
