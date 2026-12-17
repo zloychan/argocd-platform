@@ -1,13 +1,20 @@
-# Имя для будущего доступа через Ingress.
 global:
   domain: argocd.localtest.me
 
 configs:
+  params:
+    server.insecure: true
   cm:
-    # Базовый интервал сверки с Git.
     timeout.reconciliation: 60s
     ui.bannercontent: "Course cluster: every change goes through Git"
 
-# В этом модуле не настраиваем единый вход.
+server:
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    annotations:
+      traefik.ingress.kubernetes.io/router.entrypoints: websecure
+      traefik.ingress.kubernetes.io/router.tls: "true"
+
 dex:
   enabled: false
