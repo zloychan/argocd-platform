@@ -5,6 +5,7 @@ configs:
   params:
     server.insecure: true
   cm:
+    admin.enabled: false
     accounts.alice: login
     timeout.reconciliation: 60s
     ui.bannercontent: "Course cluster: every change goes through Git"
