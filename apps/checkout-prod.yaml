@@ -20,6 +20,9 @@ spec:
     - repoURL: git@github.com:zloychan/checkout-config.git
       targetRevision: main
       ref: config
+    - repoURL: git@github.com:zloychan/checkout-config.git
+      targetRevision: main
+      path: secrets/prod
   destination:
     server: https://kubernetes.default.svc
     namespace: checkout-prod
