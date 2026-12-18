@@ -12,6 +12,7 @@ configs:
   rbac:
     policy.default: ""
     policy.csv: |
+      g, alice, role:admin
 
 server:
   ingress:
