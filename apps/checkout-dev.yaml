@@ -17,7 +17,7 @@ spec:
       helm:
         valueFiles:
           - $config/helm/dev.yaml
-    - repoURL: https://github.com/zloychan/checkout-config.git
+    - repoURL: git@github.com:zloychan/checkout-config.git
       targetRevision: main
       ref: config
   destination:
