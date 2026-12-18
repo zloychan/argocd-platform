@@ -5,8 +5,13 @@ configs:
   params:
     server.insecure: true
   cm:
+    accounts.alice: login
     timeout.reconciliation: 60s
     ui.bannercontent: "Course cluster: every change goes through Git"
+  rbac:
+    policy.default: ""
+    policy.csv: |
+      g, alice, role:admin
 
 server:
   ingress:
