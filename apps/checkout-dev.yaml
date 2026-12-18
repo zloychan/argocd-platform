@@ -3,14 +3,23 @@ kind: Application
 metadata:
   name: checkout-dev
   namespace: argocd
+  labels:
+    team: checkout
+    env: dev
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
-  source:
-    repoURL: https://github.com/zloychan/checkout-config.git
-    targetRevision: main
-    path: kustomize/dev
+  sources:
+    - repoURL: https://github.com/zloychan/checkout-app.git
+      path: chart
+      targetRevision: v1.0.0
+      helm:
+        valueFiles:
+          - $config/helm/dev.yaml
+    - repoURL: https://github.com/zloychan/checkout-config.git
+      targetRevision: main
+      ref: config
   destination:
     server: https://kubernetes.default.svc
     namespace: checkout-dev
