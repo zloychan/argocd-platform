@@ -27,6 +27,12 @@ spec:
         ingressClass:
           enabled: true
           isDefaultClass: true
+        providers:
+          kubernetesIngress:
+            publishedService:
+              enabled: false
+            ingressEndpoint:
+              ip: "127.0.0.1"
   destination:
     server: https://kubernetes.default.svc
     namespace: traefik
