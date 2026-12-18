@@ -7,12 +7,19 @@ configs:
   cm:
     admin.enabled: false
     accounts.alice: login
+    accounts.checkout-dev: login
     timeout.reconciliation: 60s
     ui.bannercontent: "Course cluster: every change goes through Git"
   rbac:
     policy.default: ""
     policy.csv: |
       g, alice, role:admin
+      p, role:checkout-team, applications, get, checkout/*, allow
+      p, role:checkout-team, applications, sync, checkout/*, allow
+      p, role:checkout-team, applications, action/*, checkout/*, allow
+      p, role:checkout-team, logs, get, checkout/*, allow
+      p, role:checkout-team, projects, get, checkout, allow
+      g, checkout-dev, role:checkout-team
 
 server:
   ingress:
