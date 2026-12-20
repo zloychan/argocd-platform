@@ -1,0 +1,4 @@
+# Platform repo review rules. Replace the handles with your teams.
+*                         @zloychan
+# A colleague on team-checkout reviews chart changes. Authors cannot approve their own PRs.
+/apps/checkout-*.yaml     @zloychan
