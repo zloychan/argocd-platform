@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 - <<'PY'
-import glob, sys, yaml
+import glob, re, sys, yaml
 bad = 0
 for f in sorted(glob.glob("**/*.yaml", recursive=True)):
     if f.startswith(".github/"):
@@ -19,6 +19,16 @@ for f in sorted(glob.glob("**/*.yaml", recursive=True)):
             print(f"FAIL {f}: plain Secret in Git; put the value in the store and commit an ExternalSecret (module 08)"); bad += 1
         if kind == "Application":
             spec = d.get("spec", {})
+            sources = list(spec.get("sources") or [])
+            if spec.get("source"):
+                sources.append(spec["source"])
+            for src in sources:
+                if src.get("path") != "chart":
+                    continue
+                rev = str(src.get("targetRevision", ""))
+                if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", rev):
+                    print(f"FAIL {f}: chart source must be a release tag like v1.2.3, not {rev}")
+                    bad += 1
             if not spec.get("project"):
                 print(f"FAIL {f}: Application without spec.project"); bad += 1
             if not spec.get("destination"):
