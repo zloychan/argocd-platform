@@ -13,7 +13,7 @@ spec:
   sources:
     - repoURL: https://github.com/zloychan/checkout-app.git
       path: chart
-      targetRevision: v1.0.0
+      targetRevision: try-it
       helm:
         valueFiles:
           - $config/helm/prod.yaml
