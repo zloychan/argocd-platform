@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: catalog
+  namespace: argocd
+spec:
+  description: team-catalog. Only its own repos, only its own namespaces.
+  sourceRepos:
+    - https://github.com/zloychan/checkout-app.git
+    - git@github.com:zloychan/catalog-config.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: catalog-dev
+    - server: https://kubernetes.default.svc
+      namespace: catalog-prod
+  clusterResourceWhitelist: []
+  namespaceResourceBlacklist:
+    - group: ''
+      kind: ResourceQuota
+    - group: ''
+      kind: LimitRange
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+    - group: rbac.authorization.k8s.io
+      kind: Role
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding
+    - group: external-secrets.io
+      kind: SecretStore
+  orphanedResources:
+    warn: true

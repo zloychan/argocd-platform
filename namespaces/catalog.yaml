@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: catalog-dev
+  labels:
+    team: catalog
+    env: dev
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: catalog-prod
+  labels:
+    team: catalog
+    env: prod

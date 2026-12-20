@@ -8,6 +8,7 @@ configs:
     admin.enabled: false
     accounts.alice: login
     accounts.checkout-dev: login
+    accounts.catalog-dev: login
     timeout.reconciliation: 60s
     ui.bannercontent: "Course cluster: every change goes through Git"
     resource.customizations.health.argoproj.io_Application: |
@@ -31,6 +32,11 @@ configs:
       p, role:checkout-team, logs, get, checkout/*, allow
       p, role:checkout-team, projects, get, checkout, allow
       g, checkout-dev, role:checkout-team
+      p, role:catalog-team, applications, get, catalog/*, allow
+      p, role:catalog-team, applications, sync, catalog/*, allow
+      p, role:catalog-team, logs, get, catalog/*, allow
+      p, role:catalog-team, projects, get, catalog, allow
+      g, catalog-dev, role:catalog-team
 
 server:
   ingress:
