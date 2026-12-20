@@ -31,6 +31,11 @@ spec:
     - group: external-secrets.io
       kind: SecretStore      # stores are the platform's; teams write ExternalSecrets
   # Warn about objects in these namespaces that no Application manages.
+  syncWindows:
+    - kind: deny
+      schedule: "* * * * *"
+      duration: 1h
+      applications: ["checkout-prod"]
   orphanedResources:
     warn: true
   # Project roles: tokens for automation (CI) scoped to this project.
