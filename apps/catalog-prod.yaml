@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: catalog-prod
+  namespace: argocd
+  labels:
+    team: catalog
+    env: prod
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: catalog
+  sources:
+    - repoURL: https://github.com/zloychan/checkout-app.git
+      path: chart
+      targetRevision: v1.0.0
+      helm:
+        valueFiles:
+          - $config/helm/prod.yaml
+    - repoURL: git@github.com:zloychan/catalog-config.git
+      targetRevision: main
+      ref: config
+    - repoURL: git@github.com:zloychan/catalog-config.git
+      targetRevision: main
+      path: secrets/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: catalog-prod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
