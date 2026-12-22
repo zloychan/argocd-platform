@@ -14,7 +14,7 @@ spec:
     # Источник 1: официальный Helm Chart Argo Rollouts
     - repoURL: https://argoproj.github.io/argo-helm
       chart: argo-rollouts
-      targetRevision: 2.43.12
+      targetRevision: 2.43.99
       helm:
         releaseName: argo-rollouts
         valueFiles:
