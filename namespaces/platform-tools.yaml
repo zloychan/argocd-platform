@@ -1,0 +1,5 @@
+# Namespaces for platform tooling.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: loadgen
