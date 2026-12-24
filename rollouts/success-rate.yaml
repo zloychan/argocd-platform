@@ -19,6 +19,6 @@ spec:
         prometheus:
           address: http://prometheus-server.monitoring.svc.cluster.local
           query: |
-            sum(rate(http_requests_total{namespace="{{args.namespace}}", app_kubernetes_io_name="{{args.app}}", rollouts_pod_template_hash="{{args.new-hash}}", status=~"2.."}[1m]))
+            sum(rate(http_requests_total{namespace="{{args.namespace}}", app="{{args.app}}", rollouts_pod_template_hash="{{args.new-hash}}", status=~"2.."}[1m]))
             /
-            sum(rate(http_requests_total{namespace="{{args.namespace}}", app_kubernetes_io_name="{{args.app}}", rollouts_pod_template_hash="{{args.new-hash}}"}[1m]))
+            sum(rate(http_requests_total{namespace="{{args.namespace}}", app="{{args.app}}", rollouts_pod_template_hash="{{args.new-hash}}"}[1m]))
