@@ -29,8 +29,6 @@ configs:
       p, role:checkout-team, applications, get, checkout/*, allow
       p, role:checkout-team, applications, sync, checkout/*, allow
       p, role:checkout-team, applications, action/argoproj.io/Rollout/resume, checkout/*, allow
-      p, role:checkout-team, applications, action/argoproj.io/Rollout/abort, checkout/*, allow
-      p, role:checkout-team, applications, action/argoproj.io/Rollout/retry, checkout/*, allow
       p, role:checkout-team, logs, get, checkout/*, allow
       p, role:checkout-team, projects, get, checkout, allow
       g, checkout-dev, role:checkout-team
