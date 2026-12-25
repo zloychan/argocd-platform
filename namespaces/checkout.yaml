@@ -12,7 +12,7 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: checkout-prod
-  istio-injection: enabled
   labels:
+    istio-injection: enabled
     team: checkout
     env: prod
