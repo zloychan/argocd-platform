@@ -30,3 +30,13 @@ spec:
     automated:
       prune: true
       selfHeal: true
+    syncOptions:
+      - RespectIgnoreDifferences=true
+  ignoreDifferences:
+    - group: networking.istio.io
+      kind: VirtualService
+      name: checkout
+      namespace: checkout-prod
+      jqPathExpressions:
+        - '.spec.http[] | select(.name == "primary") | .route[].weight'
+        - '.spec.http[] | select(.name == "canary-header")'
