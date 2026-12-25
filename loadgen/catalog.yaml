@@ -1,0 +1,41 @@
+# Local lab traffic only. Separate from the existing checkout generator.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-loadgen
+  labels:
+    app.kubernetes.io/name: catalog-loadgen
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: catalog-loadgen
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: catalog-loadgen
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: requests
+          image: curlimages/curl:8.11.1
+          command: ["sh", "-c"]
+          args:
+            - |
+              # New connections let the ClusterIP distribute requests across ready pods.
+              while true; do
+                for ns in catalog-dev catalog-prod; do
+                  curl -fsS --max-time 2 -o /dev/null "http://catalog.${ns}.svc.cluster.local/"
+                done
+                sleep 0.25
+              done
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 10001
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { memory: 32Mi }
