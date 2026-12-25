@@ -12,7 +12,7 @@ spec:
     - https://traefik.github.io/charts
     - https://charts.external-secrets.io
     - https://prometheus-community.github.io/helm-charts
-    - https://istio-release.storage.googleapis.com/charts
+    - https://blob.istio.io/istio-release/charts
   destinations:
     - server: https://kubernetes.default.svc
       namespace: '*'

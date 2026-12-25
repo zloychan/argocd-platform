@@ -2,6 +2,7 @@
 resources:
   requests: { cpu: 100m, memory: 256Mi }
 global:
+  hub: docker.io/istio
   proxy:
     resources:                       # every sidecar
       requests: { cpu: 10m, memory: 40Mi }
