@@ -24,15 +24,28 @@ spec:
             nodePort: 30080      # kind maps it to localhost:8088
           websecure:
             nodePort: 30443      # kind maps it to localhost:8443
+
         ingressClass:
           enabled: true
           isDefaultClass: true
+
         providers:
           kubernetesIngress:
             publishedService:
               enabled: false
             ingressEndpoint:
               ip: "127.0.0.1"
+          kubernetesGateway:
+            enabled: true
+
+        gateway:
+          listeners:
+            web:
+              namespacePolicy:
+                from: Selector
+                selector:
+                  matchLabels:
+                    team: checkout
   destination:
     server: https://kubernetes.default.svc
     namespace: traefik
