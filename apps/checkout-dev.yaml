@@ -26,7 +26,16 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: checkout-dev
+  ignoreDifferences:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: checkout
+      namespace: checkout-dev
+      jqPathExpressions:
+        - '.spec.rules[].backendRefs[].weight'
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
+    syncOptions:
+      - RespectIgnoreDifferences=true
