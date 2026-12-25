@@ -7,3 +7,30 @@ controller:
 dashboard:
   enabled: true
   readonly: true
+
+# Encode dynamic fields as JSON, including quoted or multiline abort reasons.
+notifications:
+  notifiers:
+    service.webhook.release-log: |
+      url: http://release-log.release-log.svc.cluster.local
+      headers:
+        - name: Content-Type
+          value: application/json
+  templates:
+    template.rollout-completed: |
+      webhook:
+        release-log:
+          method: POST
+          body: |
+            {"event": "completed", "rollout": {{ .rollout.metadata.name | toJson }}, "namespace": {{ .rollout.metadata.namespace | toJson }}, "image": {{ (index .rollout.spec.template.spec.containers 0).image | toJson }}}
+    template.rollout-aborted: |
+      webhook:
+        release-log:
+          method: POST
+          body: |
+            {"event": "aborted", "rollout": {{ .rollout.metadata.name | toJson }}, "namespace": {{ .rollout.metadata.namespace | toJson }}, "image": {{ (index .rollout.spec.template.spec.containers 0).image | toJson }}, "message": {{ .rollout.status.message | default "" | toJson }}}
+  triggers:
+    trigger.on-rollout-completed: |
+      - send: [rollout-completed]
+    trigger.on-rollout-aborted: |
+      - send: [rollout-aborted]

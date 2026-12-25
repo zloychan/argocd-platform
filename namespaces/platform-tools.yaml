@@ -5,3 +5,8 @@ metadata:
   name: loadgen
   labels:
     istio-injection: enabled
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: release-log
