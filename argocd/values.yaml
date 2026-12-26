@@ -36,6 +36,9 @@ configs:
       g, checkout-dev, role:checkout-team
       p, role:catalog-team, applications, get, catalog/*, allow
       p, role:catalog-team, applications, sync, catalog/*, allow
+      p, role:catalog-team, applications, action/argoproj.io/Rollout/resume, catalog/*, allow
+      p, role:catalog-team, applications, action/argoproj.io/Rollout/abort, catalog/*, allow
+      p, role:catalog-team, applications, action/argoproj.io/Rollout/retry, catalog/*, allow
       p, role:catalog-team, logs, get, catalog/*, allow
       p, role:catalog-team, projects, get, catalog, allow
       g, catalog-dev, role:catalog-team
